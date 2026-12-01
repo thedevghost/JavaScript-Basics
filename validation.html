@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+     
+    <form onsubmit="return  validate()">
+
+        Name :
+        <br>
+        <input type ="text" id = "name">
+        <br>
+        <span id = "nameError" class = "error"></span>
+        <br><br>
+
+        Email :
+        <br>
+        <input type = "email" id = "email">
+        <br>
+        <span id ="emailError" class = "error"></span>
+        <br><br>
+
+        Password :
+        <br>
+        <input type = "password" id = "password">
+        <br>
+        <span id = "passwordError" class = "error"></span>
+        <br>
+
+        <button type ="submit">Register</button>
+
+        <p id = "message"></p>
+
+
+
+
+    </form>
+
+    <script>
+        function validate(){
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            //regex patterns
+            let namePattern = /^[A-Za-z]+$/;
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+            let passwordPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}$/;
+
+            // Clear previous error messages
+            document.getElementById("nameError").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+            document.getElementById("message").innerHTML = "";
+
+            let isValid = true;
+            // Name Validation
+
+            if(name == ""){
+                document.getElementById("nameError").innerHTML = "Name is Required!"
+                isValid = false;
+            }else if (!namePattern.test(name)){
+                document.getElementById("nameError").innerHTML = "Invalid Name"
+                isValid = false;
+            }
+
+            //Email Validation
+
+            if(email == ""){
+                document.getElementById("emailError").innerHTML = "Email is Required!"
+                isValid = false;
+            }else if (!emailPattern.test(email)){
+                document.getElementById("emailError").innerHTML = "Invalid Email"
+                isValid = false;
+            }
+
+            // Password Validation
+
+            if(password == ""){
+                document.getElementById("passwordError").innerHTML = "Password is Required!"
+                isValid = false;
+            }else if (!passwordPattern.test(password)){
+                document.getElementById("passwordError").innerHTML = "Password must contain 8 characters,uppercase,lowercase and a number"
+                isValid = false;
+            }
+
+            // Final validation
+
+            if(isValid){
+                document.getElementById("message").innerHTML = "Registration Successfull !!";
+                document.getElementById("message").className = "success"
+            }
+            return false;
+
+
+
+
+        }
+    </script>
+
+</body>
+</html>
